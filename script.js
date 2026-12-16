@@ -12,8 +12,8 @@ const milestones = [
     question: "Jak vypadala moje cesta od začátku?",
     answer: `
       <ul>
-        <li><strong>První kroky:</strong> Seznámení s procesy, týmem a firemní kulturou.</li>
-        <li><strong>Rychlá adaptace:</strong> Převzetí prvních samostatných úkolů během prvních týdnů.</li>
+        <li><strong>První kroky:</strong> Počáteční nejistota a učení se novému oboru.</li>
+        <li><strong>Rychlá adaptace:</strong> Vyzkoušení si práce na všech linkách.</li>
         <li><strong>První milník:</strong> Zvládnutí klíčového projektu / agendy bez cizí pomoci.</li>
       </ul>
     `,
@@ -22,9 +22,9 @@ const milestones = [
   },
   {
     id: 2,
-    badge: "LEVEL 2 • VÝVOJ",
+    badge: "LEVEL 2 • ÚSPĚCH",
     shortTitle: "Posun",
-    question: "Jak jsem se posunula od začátku?",
+    question: "Na co jsem za uplynulé období hrdá?",
     answer: `
       <ul>
         <li><strong>Od operativy ke strategii:</strong> Dnes už neřeším jen jednotlivé úkoly, ale vidím širší souvislosti.</li>
@@ -37,9 +37,9 @@ const milestones = [
   },
   {
     id: 3,
-    badge: "LEVEL 3 • HODNOTA",
-    shortTitle: "Přínos",
-    question: "Jaký je můj hlavní přínos pro firmu?",
+    badge: "LEVEL 3 • VÝZVY",
+    shortTitle: "Překážky",
+    question: "Co bylo náročné a co jsem se díky tomu naučila?",
     answer: `
       <ul>
         <li><strong>Spolehlivost a dotahování:</strong> Co slíbím, to je hotové včas a v kvalitě.</li>
@@ -52,9 +52,9 @@ const milestones = [
   },
   {
     id: 4,
-    badge: "LEVEL 4 • VÝZVY",
-    shortTitle: "Zkušenosti",
-    question: "Co mě nejvíce naučilo a posílilo?",
+    badge: "LEVEL 4 • HODNOTA",
+    shortTitle: "Přínos",
+    question: "Co svému týmu a společnosti přináším?",
     answer: `
       <p>Největší školou pro mě byla situace kolem <strong>[doplň konkrétní situaci]</strong>. Naučilo mě to lépe prioritizovat, komunikovat očekávání a udržet si nadhled i pod tlakem.</p>
     `,
@@ -63,9 +63,9 @@ const milestones = [
   },
   {
     id: 5,
-    badge: "LEVEL 5 • SPOLUPRÁCE",
-    shortTitle: "Tým",
-    question: "Co pro mě znamená práce v týmu / co potřebuji ke své práci?",
+    badge: "LEVEL 5 • HODNOTY",
+    shortTitle: "Vděk",
+    question: "Čeho si cením, co mi vyhovuje a naopak?",
     answer: `
       <ul>
         <li><strong>Otevřená komunikace:</strong> Zpětná vazba a sdílení know-how mezi kolegy.</li>
