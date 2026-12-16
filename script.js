@@ -1,6 +1,9 @@
 // ==========================================
 // ZDE SI MŮŽEŠ PŘEPSAT SVÉ OTÁZKY A ODPOVĚDI
 // ==========================================
+// ==========================================
+// ZDE SI MŮŽEŠ PŘEPSAT SVÉ OTÁZKY A ODPOVĚDI
+// ==========================================
 const milestones = [
   {
     id: 1,
@@ -14,8 +17,8 @@ const milestones = [
         <li><strong>První milník:</strong> Zvládnutí klíčového projektu / agendy bez cizí pomoci.</li>
       </ul>
     `,
-    xPercent: 12,
-    yPercent: 75
+    xPercent: 14,
+    yPercent: 86
   },
   {
     id: 2,
@@ -29,8 +32,8 @@ const milestones = [
         <li><strong>Nové dovednosti:</strong> Zlepšila jsem se v [doplň nástroj / komunikaci / vedení].</li>
       </ul>
     `,
-    xPercent: 31,
-    yPercent: 73
+    xPercent: 28,
+    yPercent: 80
   },
   {
     id: 3,
@@ -41,11 +44,11 @@ const milestones = [
       <ul>
         <li><strong>Spolehlivost a dotahování:</strong> Co slíbím, to je hotové včas a v kvalitě.</li>
         <li><strong>Zefektivnění práce:</strong> Zavedla jsem [doplň konkrétní zlepšení / šablonu / postup], což šetří čas týmu.</li>
-        <li><strong>Týmová podpora:</strong> Pomáhám kolegům s [doplň oblast] a přináším klid do náročných situací.</li>
+        <li><strong>Týmová podpora:</strong> Pomáhám kolegům a přináším klid do náročných situací.</li>
       </ul>
     `,
-    xPercent: 50,
-    yPercent: 69
+    xPercent: 45,
+    yPercent: 74
   },
   {
     id: 4,
@@ -53,13 +56,27 @@ const milestones = [
     shortTitle: "Zkušenosti",
     question: "Co mě nejvíce naučilo a posílilo?",
     answer: `
-      <p>Největší školou pro mě byl projekt / situace kolem <strong>[doplň konkrétní situaci]</strong>. Naučilo mě to lépe prioritizovat, komunikovat očekávání a udržet si nadhled i pod tlakem.</p>
+      <p>Největší školou pro mě byla situace kolem <strong>[doplň konkrétní situaci]</strong>. Naučilo mě to lépe prioritizovat, komunikovat očekávání a udržet si nadhled i pod tlakem.</p>
     `,
-    xPercent: 70,
-    yPercent: 75
+    xPercent: 60,
+    yPercent: 69
   },
   {
     id: 5,
+    badge: "LEVEL 5 • SPOLUPRÁCE",
+    shortTitle: "Tým",
+    question: "Co pro mě znamená práce v týmu / co potřebuji ke své práci?",
+    answer: `
+      <ul>
+        <li><strong>Otevřená komunikace:</strong> Zpětná vazba a sdílení know-how mezi kolegy.</li>
+        <li><strong>Podpora a prostor:</strong> Možnost přicházet s vlastními nápady a dotahovat je.</li>
+      </ul>
+    `,
+    xPercent: 75,
+    yPercent: 61
+  },
+  {
+    id: 6,
     badge: "BOSS LEVEL • VIZE",
     shortTitle: "Za rok",
     question: "Kde se vidím za rok?",
@@ -70,8 +87,8 @@ const milestones = [
         <li><strong>Dlouhodobý dopad:</strong> Chci dál rozvíjet [doplň projekt/tým] a posouvat naše výsledky výš.</li>
       </ul>
     `,
-    xPercent: 89,
-    yPercent: 68
+    xPercent: 88,
+    yPercent: 52
   }
 ];
 
