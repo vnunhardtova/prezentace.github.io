@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moje cesta & Vývoj | RPG Prezentace</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero panel">
+        <div>
+          <p class="eyebrow">Herní prezentace</p>
+          <h1>Cesta nočním lesem</h1>
+          <p class="lead">
+            Projdi jednotlivé milníky mé profesní cesty. Ovládej postavičku šipkami, nebo klikni přímo na svítící lucernu na mapě.
+          </p>
+        </div>
+        <div class="progress-card">
+          <span class="progress-label">Prozkoumané milníky</span>
+          <strong id="progressCount">0 / 5</strong>
+          <div class="progress-bar" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+          <p class="controls-note">WASD / Šipky nebo kliknutí myší</p>
+        </div>
+      </header>
+
+      <section class="playground panel">
+        <div class="board-header">
+          <div>
+            <h2>Mapa vývoje</h2>
+            <p>Dojdi k další lucerně a odemkni další kapitolu příběhu.</p>
+          </div>
+          <button class="ghost-button" id="resetButton" type="button">Začít od začátku</button>
+        </div>
+
+        <div class="board" id="gameBoard" aria-label="Herní mapa lesa">
+          <!-- Pixel-art pozadí nočního lesa v SVG -->
+          <svg class="forest-bg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Obloha a měsíc -->
+            <rect width="1000" height="500" fill="#0d0b1a"/>
+            <rect x="820" y="50" width="60" height="60" fill="#f3e8d3"/>
+            <rect x="810" y="60" width="80" height="40" fill="#f3e8d3"/>
+            <rect x="840" y="55" width="35" height="35" fill="#1b162f"/>
+            
+            <!-- Hvězdy -->
+            <rect x="120" y="45" width="6" height="6" fill="#ffbe6b"/>
+            <rect x="280" y="80" width="4" height="4" fill="#bfaecf"/>
+            <rect x="450" y="35" width="6" height="6" fill="#f3e8d3"/>
+            <rect x="640" y="70" width="4" height="4" fill="#ff79c6"/>
+            <rect x="920" y="130" width="5" height="5" fill="#ffbe6b"/>
+
+            <!-- Vzdálené kopce a siluety stromů -->
+            <polygon points="0,260 180,150 380,250 600,140 820,240 1000,160 1000,500 0,500" fill="#151126"/>
+            <polygon points="0,300 220,210 490,290 750,200 1000,280 1000,500 0,500" fill="#1c1633"/>
+
+            <!-- Pixelové stromy v pozadí (vlevo a vpravo) -->
+            <g fill="#121824">
+              <rect x="45" y="180" width="20" height="140"/>
+              <polygon points="55,90 15,190 95,190"/>
+              <polygon points="55,130 10,230 100,230"/>
+
+              <rect x="910" y="170" width="24" height="150"/>
+              <polygon points="922,70 875,180 970,180"/>
+              <polygon points="922,120 870,230 975,230"/>
+            </g>
+
+            <!-- Země / mechový podklad -->
+            <rect x="0" y="310" width="1000" height="190" fill="#182226"/>
+            <rect x="0" y="310" width="1000" height="12" fill="#233336"/>
+
+            <!-- Klikatá lesní pěšina spojující milníky -->
+            <path id="trailPath" d="M 110 380 Q 220 320, 310 370 T 500 350 T 700 380 T 890 340" 
+                  fill="none" stroke="#362c3d" stroke-width="28" stroke-linecap="round"/>
+            <path d="M 110 380 Q 220 320, 310 370 T 500 350 T 700 380 T 890 340" 
+                  fill="none" stroke="#52435c" stroke-width="8" stroke-dasharray="14 14" stroke-linecap="round"/>
+
+            <!-- Světlušky / magické houbičky -->
+            <rect x="180" y="420" width="8" height="12" fill="#bfaecf"/>
+            <rect x="174" y="414" width="20" height="8" fill="#ff79c6"/>
+            <rect x="610" y="435" width="8" height="12" fill="#bfaecf"/>
+            <rect x="604" y="429" width="20" height="8" fill="#50fa7b"/>
+          </svg>
+
+          <!-- Modální karta pro zobrazení otázky a odpovědi -->
+          <div class="story-modal hidden" id="storyModal" role="dialog" aria-modal="true">
+            <div class="story-modal-content">
+              <span class="modal-badge" id="modalLevel">LEVEL 1</span>
+              <h3 id="modalQuestion">Otázka</h3>
+              <div class="modal-body" id="modalAnswer"></div>
+              <button class="primary-button" id="closeModalButton" type="button">Pokračovat v cestě ➔</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deník cesty pod mapou – automaticky se plní -->
+      <section class="journal panel">
+        <div class="journal-header">
+          <div>
+            <h2>Deník cesty (Shrnutí)</h2>
+            <p>Odemčené kapitoly se ukládají sem pro závěrečný přehled.</p>
+          </div>
+        </div>
+        <div class="journal-grid" id="journalGrid">
+          <p class="empty-journal" id="emptyJournalMsg">Zatím nebyl odemčen žádný milník. Vydej se po cestě!</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
