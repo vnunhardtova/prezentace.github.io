@@ -14,8 +14,8 @@ const milestones = [
         <li><strong>První milník:</strong> Zvládnutí klíčového projektu / agendy bez cizí pomoci.</li>
       </ul>
     `,
-    xPercent: 12,
-    yPercent: 75
+    xPercent: 18,
+    yPercent: 86
   },
   {
     id: 2,
@@ -29,8 +29,8 @@ const milestones = [
         <li><strong>Nové dovednosti:</strong> Zlepšila jsem se v [doplň nástroj / komunikaci / vedení].</li>
       </ul>
     `,
-    xPercent: 31,
-    yPercent: 73
+    xPercent: 35,
+    yPercent: 78
   },
   {
     id: 3,
@@ -44,8 +44,8 @@ const milestones = [
         <li><strong>Týmová podpora:</strong> Pomáhám kolegům s [doplň oblast] a přináším klid do náročných situací.</li>
       </ul>
     `,
-    xPercent: 50,
-    yPercent: 69
+    xPercent: 54,
+    yPercent: 72
   },
   {
     id: 4,
@@ -53,10 +53,10 @@ const milestones = [
     shortTitle: "Zkušenosti",
     question: "Co mě nejvíce naučilo a posílilo?",
     answer: `
-      <p>Největší školou pro mě byl projekt / situace kolem <strong>[doplň konkrétní situaci]</strong>. Naučilo mě to lépe prioritizovat, komunikovat očekávání a udržet si nadhled i pod tlakem.</p>
+      <p>Největší školou pro mě byla situace kolem <strong>[doplň konkrétní situaci]</strong>. Naučilo mě to lépe prioritizovat, komunikovat očekávání a udržet si nadhled i pod tlakem.</p>
     `,
-    xPercent: 70,
-    yPercent: 75
+    xPercent: 71,
+    yPercent: 64
   },
   {
     id: 5,
@@ -70,8 +70,8 @@ const milestones = [
         <li><strong>Dlouhodobý dopad:</strong> Chci dál rozvíjet [doplň projekt/tým] a posouvat naše výsledky výš.</li>
       </ul>
     `,
-    xPercent: 89,
-    yPercent: 68
+    xPercent: 86,
+    yPercent: 53
   }
 ];
 
@@ -98,7 +98,7 @@ let autoWalkTarget = null;
 const keysPressed = new Set();
 const playerState = {
   x: 60,
-  y: 380,
+  y: 440,
   speed: 4.2
 };
 
@@ -109,10 +109,8 @@ function initGame() {
   autoWalkTarget = null;
   storyModal.classList.add("hidden");
 
-  // Odstranění starých prvků na mapě (kromě SVG a modálu)
   board.querySelectorAll(".checkpoint, .player").forEach(el => el.remove());
 
-  // Vytvoření záchytných bodů (luceren)
   milestones.forEach((m) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -125,7 +123,6 @@ function initGame() {
       <span class="checkpoint-label">${m.shortTitle}</span>
     `;
 
-    // Kliknutí na lucernu pošle postavičku automaticky k ní
     btn.addEventListener("click", () => {
       if (isModalOpen) return;
       const rect = board.getBoundingClientRect();
@@ -139,15 +136,14 @@ function initGame() {
     board.appendChild(btn);
   });
 
-  // Vytvoření postavičky
   playerEl = document.createElement("div");
   playerEl.className = "player";
   playerEl.innerHTML = `<div class="player-sprite"></div>`;
   board.appendChild(playerEl);
 
   const rect = board.getBoundingClientRect();
-  playerState.x = rect.width * 0.06;
-  playerState.y = rect.height * 0.78;
+  playerState.x = rect.width * 0.09;
+  playerState.y = rect.height * 0.90;
   updatePlayerVisuals();
 
   renderJournal();
@@ -185,8 +181,8 @@ function openMilestone(milestone) {
 function closeModal() {
   storyModal.classList.add("hidden");
   isModalOpen = false;
-  // Posuneme postavičku lehce doprava od lucerny, aby se karta hned znovu neotevřela
-  playerState.x += 28;
+  playerState.x += 24;
+  playerState.y -= 10;
   updatePlayerVisuals();
 }
 
@@ -221,7 +217,6 @@ function gameLoop() {
     let dx = 0;
     let dy = 0;
 
-    // Ruční ovládání klávesnicí zruší automatickou chůzi
     if (keysPressed.size > 0) {
       autoWalkTarget = null;
       if (keysPressed.has("w") || keysPressed.has("arrowup")) dy -= 1;
@@ -248,16 +243,14 @@ function gameLoop() {
       playerState.x += (dx / len) * playerState.speed;
       playerState.y += (dy / len) * playerState.speed;
 
-      // Omezení pohybu uvnitř lesní plochy
       playerState.x = Math.max(28, Math.min(rect.width - 28, playerState.x));
-      playerState.y = Math.max(rect.height * 0.52, Math.min(rect.height - 24, playerState.y));
+      playerState.y = Math.max(rect.height * 0.45, Math.min(rect.height - 20, playerState.y));
 
       if (dx < -0.1) playerEl.classList.add("facing-left");
       if (dx > 0.1) playerEl.classList.remove("facing-left");
 
       updatePlayerVisuals();
 
-      // Kontrola kolize s lucernami při chůzi klávesnicí
       milestones.forEach((m) => {
         if (m.id === activeMilestoneId) return;
         const cpX = (m.xPercent / 100) * rect.width;
